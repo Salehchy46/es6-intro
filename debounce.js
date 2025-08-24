@@ -1,0 +1,11 @@
+const debounce = (func, delay = 300) => {
+  let timeout;
+  return (...args) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => func(...args), delay);
+  };
+};
+
+// Usage
+const handleResize = () => console.log("Resized");
+window.addEventListener("resize", debounce(handleResize, 500));
